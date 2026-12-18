@@ -158,3 +158,17 @@ print("Klaar! Alle mappen zijn aangemaakt:")
 print(f"- {OUT_CLS} (Train: {len(splits['train'])}, Val: {len(splits['val'])}, Test: {len(splits['test'])})")
 print(f"- {OUT_POSE} (identieke splitsing + data.yaml)")
 print(f"- {OUT_BLIND} ({len(splits['test'])} losse foto's om blind te labelen voor agreement %)")
+
+import csv
+
+# 6. Sla de exacte splitsing op in een CSV-bestand voor reproduceerbaarheid
+csv_rows = [["split", "label", "filename"]]
+for split_name in ["train", "val", "test"]:
+    for label in ["tail_up", "not_tail_up"]:
+        folder = os.path.join(OUT_CLS, split_name, label)
+        for fname in sorted(os.listdir(folder)):
+            csv_rows.append([split_name, label, fname])
+
+with open("dataset_splits.csv", "w", newline="") as f:
+    csv.writer(f).writerows(csv_rows)
+print("- dataset_splits.csv opgeslagen voor reproduceerbaarheid")
